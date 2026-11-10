@@ -1,0 +1,50 @@
+"""Автор книги"""
+type Author {
+  id: ID!
+  "ФИО автора"
+  name: String!
+  "Книги автора"
+  books: [Book!]!
+}
+
+"""Книга в библиотеке"""
+type Book {
+  id: ID!
+  "Название книги"
+  name: String!
+  "Жанр книги"
+  genre: String!
+  "Год издания"
+  year: Int
+  "Автор книги"
+  author: Author!
+}
+
+type Query {
+  books: [Book!]!
+  book(id: ID!): Book
+  booksByGenre(genre: String!): [Book!]!
+  authors: [Author!]!
+  author(id: ID!): Author
+}
+
+input BookInput {
+  name: String!
+  genre: String!
+  year: Int
+  authorId: ID!
+}
+
+input BookUpdateInput {
+  name: String
+  genre: String
+  year: Int
+  authorId: ID
+}
+
+type Mutation {
+  addAuthor(name: String!): Author!
+  addBook(input: BookInput!): Book!
+  updateBook(id: ID!, input: BookUpdateInput!): Book
+  deleteBook(id: ID!): Boolean!
+}
