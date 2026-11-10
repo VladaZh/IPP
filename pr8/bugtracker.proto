@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package bugtracker;
+
+enum Severity {
+  SEVERITY_UNSPECIFIED = 0;
+  MINOR = 1;
+  MAJOR = 2;
+  CRITICAL = 3;
+}
+
+enum Status {
+  STATUS_UNSPECIFIED = 0;
+  OPEN = 1;
+  IN_PROGRESS = 2;
+  RESOLVED = 3;
+  CLOSED = 4;
+}
+
+message Bug {
+  int32 id = 1;
+  string title = 2;
+  string description = 3;
+  Severity severity = 4;
+  Status status = 5;
+  string reporter = 6;
+  string assignee = 7;
+  string created_at = 8;
+  string updated_at = 9;
+}
+
+message CreateBugRequest {
+  string title = 1;
+  string description = 2;
+  Severity severity = 3;
+  string reporter = 4;
+}
+
+message GetBugRequest {
+  int32 id = 1;
+}
+
+message ListBugsRequest {
+  Status status = 1;
+  Severity severity = 2;
+  string assignee = 3;
+}
+
+message ListBugsResponse {
+  repeated Bug bugs = 1;
+}
+
+message UpdateBugRequest {
+  int32 id = 1;
+  string title = 2;
+  string description = 3;
+  Severity severity = 4;
+  string assignee = 5;
+}
+
+message ChangeStatusRequest {
+  int32 id = 1;
+  Status status = 2;
+}
+
+message DeleteBugRequest {
+  int32 id = 1;
+}
+
+message DeleteBugResponse {
+  bool deleted = 1;
+}
+
+service BugTrackerService {
+  rpc CreateBug (CreateBugRequest) returns (Bug);
+  rpc GetBug (GetBugRequest) returns (Bug);
+  rpc ListBugs (ListBugsRequest) returns (ListBugsResponse);
+  rpc UpdateBug (UpdateBugRequest) returns (Bug);
+  rpc ChangeStatus (ChangeStatusRequest) returns (Bug);
+  rpc DeleteBug (DeleteBugRequest) returns (DeleteBugResponse);
+}
