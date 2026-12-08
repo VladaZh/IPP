@@ -2,7 +2,6 @@
 
     pip install -r requirements.txt
     uvicorn server:app --reload --port 1111     # сервер, http://127.0.0.1:1111/ — GraphQL Explorer
-    python client.py                 # клиент (в другом терминале)
 
 Пример запроса в Explorer:
 
